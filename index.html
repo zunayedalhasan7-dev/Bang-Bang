@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Google AI Studio App</title>
+    <script>
+      (function() {
+        try {
+          var targetObj = Object.prototype.hasOwnProperty.call(window, 'fetch') ? window : Window.prototype;
+          var fetchDesc = Object.getOwnPropertyDescriptor(targetObj, 'fetch');
+          if (fetchDesc && !fetchDesc.set) {
+            Object.defineProperty(targetObj, 'fetch', {
+              get: function() { return fetchDesc.get ? fetchDesc.get.call(this) : fetchDesc.value; },
+              set: function(val) { console.warn('Ignored fetch reassignment'); },
+              configurable: true,
+              enumerable: fetchDesc.enumerable
+            });
+          }
+        } catch (e) {
+          console.warn("Could not patch fetch setter", e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "A match room for Bang Bang",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string", "description": "User ID of the room creator" },
+        "gameState": { "type": "string", "enum": ["setup", "playing", "final", "finished"] },
+        "maxPlayers": { "type": "number", "description": "Maximum number of players (2-6)" },
+        "createdAt": { "type": "timestamp", "description": "When the room was created" },
+        "startTime": { "type": "timestamp", "description": "When the game started" },
+        "calledNumbers": { "type": "array", "items": { "type": "number" }, "description": "Numbers called during the game" },
+        "lastCalledTime": { "type": "timestamp" },
+        "winnerId": { "type": "string", "description": "User ID of the winner" }
+      },
+      "required": ["hostId", "gameState", "maxPlayers", "createdAt", "calledNumbers"]
+    },
+    "Player": {
+      "title": "Player",
+      "description": "A player inside a match room",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "ready": { "type": "boolean" },
+        "board": { "type": "array", "items": { "type": "number" } },
+        "bangCount": { "type": "number" },
+        "joinedAt": { "type": "timestamp" },
+        "finalBangTime": { "type": "timestamp", "description": "When the player hit the BANG button" }
+      },
+      "required": ["userId", "name", "ready", "board", "bangCount", "joinedAt"]
+    }
+  },
+  "firestore": {
+    "rooms/{roomId}": {
+      "schema": { "$ref": "Room" },
+      "description": "Active and past game rooms"
+    },
+    "rooms/{roomId}/players/{playerId}": {
+      "schema": { "$ref": "Player" },
+      "description": "Players in a specific room"
+    }
+  }
+}
