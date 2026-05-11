@@ -26,6 +26,7 @@ export interface RoomData {
   createdAt: any;
   startTime?: any;
   calledNumbers: number[];
+  currentTurnUserId?: string;
   lastCalledTime?: any;
   winnerId?: string;
   id: string; // Document ID

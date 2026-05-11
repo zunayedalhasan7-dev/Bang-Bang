@@ -14,8 +14,11 @@ import { useAuth } from '@/lib/firebaseHooks';
 import { Volume2, VolumeX } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { AnimatePresence, motion } from 'motion/react';
+import { setSoundMuted } from '@/lib/sound';
 
-type AppState = 'HOME' | 'PLAYING_AI' | 'MULTIPLAYER_SETUP' | 'MULTIPLAYER_GAME' | 'DOCS';
+import { SettingsScreen } from './screens/SettingsScreen';
+
+type AppState = 'HOME' | 'PLAYING_AI' | 'MULTIPLAYER_SETUP' | 'MULTIPLAYER_GAME' | 'DOCS' | 'SETTINGS';
 
 const BGM_URL = "/bgm.mp3";
 
@@ -30,17 +33,25 @@ export default function App() {
 
   const enableSound = () => {
     setShowSoundPopup(false);
+    setIsMuted(false);
+    setSoundMuted(false);
     if (audioRef.current) {
-      audioRef.current.volume = 0.3;
+      audioRef.current.volume = 0.15;
       audioRef.current.play().catch(e => console.log("Initial play failed:", e));
     }
+  };
+
+  const handleMutedSetup = () => {
+    setShowSoundPopup(false);
+    setIsMuted(true);
+    setSoundMuted(true);
   };
 
   useEffect(() => {
     // If user interacts via popup, we don't need this, but good as fallback
     const handleInteraction = () => {
-      if (audioRef.current && !showSoundPopup && user) {
-        audioRef.current.volume = 0.3;
+      if (audioRef.current && !showSoundPopup && user && !isMuted) {
+        audioRef.current.volume = 0.15;
         audioRef.current.play().then(() => {
           document.removeEventListener('click', handleInteraction);
           document.removeEventListener('keydown', handleInteraction);
@@ -56,17 +67,19 @@ export default function App() {
       document.removeEventListener('click', handleInteraction);
       document.removeEventListener('keydown', handleInteraction);
     };
-  }, [user, showSoundPopup]);
+  }, [user, showSoundPopup, isMuted]);
 
   const toggleMute = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    setSoundMuted(nextMuted);
     if (audioRef.current) {
-      if (isMuted) {
-        audioRef.current.volume = 0.3;
+      if (!nextMuted) {
+        audioRef.current.volume = 0.15;
         audioRef.current.play().catch(e => console.log("Play failed:", e));
       } else {
         audioRef.current.pause();
       }
-      setIsMuted(!isMuted);
     }
   };
 
@@ -82,7 +95,7 @@ export default function App() {
 
   if (loading) {
     return (
-      <div className="w-full h-screen bg-candy-gradient text-white flex items-center justify-center font-display font-black text-2xl animate-pulse">
+      <div className="w-full h-screen bg-calm-gradient text-white flex items-center justify-center font-display font-black text-2xl animate-pulse">
         LOADING...
       </div>
     );
@@ -93,7 +106,7 @@ export default function App() {
   }
 
   return (
-    <div className="w-full h-screen bg-candy-gradient text-white overflow-hidden selection:bg-candy-gold selection:text-candy-purple font-sans relative">
+    <div className="w-full h-screen bg-calm-gradient text-white overflow-hidden selection:bg-calm-teal selection:text-calm-indigo font-sans relative">
       <audio ref={audioRef} src={BGM_URL} loop />
       
       {/* Sound Permission Popup */}
@@ -110,7 +123,7 @@ export default function App() {
               animate={{ scale: 1, y: 0 }}
               className="glass-panel p-8 rounded-[32px] border-4 border-white flex flex-col items-center text-center max-w-xs"
             >
-              <div className="w-20 h-20 bg-candy-pink rounded-full flex items-center justify-center mb-6 shadow-lg animate-bounce-soft">
+              <div className="w-20 h-20 bg-calm-pink rounded-full flex items-center justify-center mb-6 shadow-lg animate-bounce-soft">
                 <Volume2 className="w-10 h-10 text-white" />
               </div>
               <h2 className="text-3xl font-display font-black mb-2">Enable Sound?</h2>
@@ -118,7 +131,7 @@ export default function App() {
               <div className="flex flex-col gap-3 w-full">
                 <Button variant="glossy" size="lg" className="w-full" onClick={enableSound}>Turn On</Button>
                 <button 
-                  onClick={() => setShowSoundPopup(false)} 
+                  onClick={handleMutedSetup} 
                   className="text-white/50 text-xs uppercase tracking-widest font-bold hover:text-white transition-colors"
                 >
                   Stay Muted
@@ -144,6 +157,7 @@ export default function App() {
           onStartGame={() => setAppState('PLAYING_AI')} 
           onOpenDocs={() => setAppState('DOCS')} 
           onMultiplayer={() => goToLobby(null)}
+          onOpenSettings={() => setAppState('SETTINGS')}
         />
       )}
       {appState === 'PLAYING_AI' && (
@@ -165,6 +179,9 @@ export default function App() {
       )}
       {appState === 'DOCS' && (
         <DocsScreen onBack={() => setAppState('HOME')} />
+      )}
+      {appState === 'SETTINGS' && (
+        <SettingsScreen onClose={() => setAppState('HOME')} />
       )}
     </div>
   );

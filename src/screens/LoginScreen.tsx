@@ -39,19 +39,19 @@ export function LoginScreen({ onLoginSuccess }: Props) {
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 relative overflow-hidden bg-candy-gradient text-white">
+    <div className="flex flex-col items-center justify-center min-h-screen p-6 relative overflow-hidden bg-calm-gradient text-white">
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="glass-panel p-10 rounded-[40px] shadow-2xl flex flex-col items-center border-[4px] border-white max-w-sm w-full"
       >
-        <Gamepad2 className="w-20 h-20 text-candy-gold drop-shadow-xl mb-4 animate-bounce-soft" />
+        <Gamepad2 className="w-20 h-20 text-calm-teal drop-shadow-xl mb-4 animate-bounce-soft" />
         
         <div className="relative mb-6 flex flex-col items-center">
           <motion.h1 
             initial={{ scale: 0.8, rotate: -5 }}
             animate={{ scale: 1, rotate: -2 }}
-            className="text-6xl md:text-7xl font-display font-black tracking-tighter text-outline-thick text-candy-gold drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] italic"
+            className="text-6xl md:text-7xl font-display font-black tracking-tighter text-outline-thick text-calm-teal drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] italic"
           >
             BANG
           </motion.h1>
@@ -87,7 +87,7 @@ export function LoginScreen({ onLoginSuccess }: Props) {
 
           <div className="relative flex items-center justify-center my-2">
             <hr className="w-full border-white/20" />
-            <span className="absolute bg-candy-gradient px-2 text-xs font-bold uppercase tracking-wider rounded text-white/80">OR</span>
+            <span className="absolute bg-calm-gradient px-2 text-xs font-bold uppercase tracking-wider rounded text-white/80">OR</span>
           </div>
 
           <Button 

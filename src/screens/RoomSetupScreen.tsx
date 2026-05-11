@@ -8,6 +8,8 @@ import { ArrowLeft, Users, Check, X, Copy, Clock } from 'lucide-react';
 import { generateRandomBoard } from '@/lib/gameLogic';
 import { cn } from '@/lib/utils';
 
+import { playSound } from '@/lib/sound';
+
 interface Props {
   roomId: string | null;
   onBack: () => void;
@@ -52,6 +54,8 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
     }
   }, [room?.gameState, roomId, onGameStarted]);
 
+  const [maxPlayers, setMaxPlayers] = useState(2);
+
   const handleCreateRoom = async () => {
     if (!user) return;
     setCreating(true);
@@ -62,7 +66,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
       await setDoc(newRoomRef, {
         hostId: user.uid,
         gameState: 'setup',
-        maxPlayers: 2,
+        maxPlayers: maxPlayers,
         createdAt: serverTimestamp(),
         calledNumbers: []
       });
@@ -113,7 +117,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
 
   const handleTileClick = (idx: number) => {
     if (me?.ready) return;
-    new Audio('/tile_tap.mp3').play().catch(() => {});
+    playSound('tile');
     
     if (selectedIdx === null) {
       setSelectedIdx(idx);
@@ -126,7 +130,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
   };
 
   const handleShuffle = () => {
-    new Audio('/tile_tap.mp3').play().catch(() => {});
+    playSound('tile');
     setBoard(generateRandomBoard());
   };
 
@@ -134,7 +138,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
     if (!user || !roomId) return;
     const me = players.find(p => p.userId === user.uid);
     if (!me) return;
-    new Audio('/tap.mp3').play().catch(() => {});
+    playSound('tap');
     await updateDoc(doc(db, 'rooms', roomId, 'players', user.uid), {
       ready: !me.ready,
       board: board // save current board layout
@@ -143,10 +147,12 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
 
   const handleStartGame = async () => {
     if (!roomId) return;
-    new Audio('/start_tap.mp3').play().catch(() => {});
+    playSound('start');
+    const randomPlayer = players[Math.floor(Math.random() * players.length)];
     await updateDoc(doc(db, 'rooms', roomId), {
       gameState: 'playing',
-      startTime: serverTimestamp()
+      startTime: serverTimestamp(),
+      currentTurnUserId: randomPlayer.userId
     });
   };
 
@@ -155,16 +161,35 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
   if (!roomId) {
     // Mode Selection: Create or Join
     return (
-      <div className="min-h-screen bg-candy-gradient text-white p-6 flex flex-col items-center justify-center">
+      <div className="min-h-screen bg-calm-gradient text-white p-6 flex flex-col items-center justify-center">
         <Button variant="ghost" onClick={onBack} className="absolute top-4 left-4"><ArrowLeft className="w-6 h-6"/></Button>
         <div className="glass-panel p-8 rounded-[32px] w-full max-w-sm flex flex-col gap-6 shadow-2xl">
-          <h2 className="text-3xl font-display font-black text-center text-outline text-candy-gold">MULTIPLAYER</h2>
+          <h2 className="text-3xl font-display font-black text-center text-outline text-calm-teal">MULTIPLAYER</h2>
+          
+          <div className="flex flex-col gap-2">
+            <label className="text-xs font-bold uppercase opacity-60">Players: {maxPlayers}</label>
+            <div className="flex gap-2">
+              {[2, 3, 4, 5, 6].map(num => (
+                <button 
+                  key={num}
+                  onClick={() => setMaxPlayers(num)}
+                  className={cn(
+                    "flex-1 py-3 rounded-xl font-bold transition-all",
+                    maxPlayers === num ? "bg-calm-pink text-white scale-105" : "bg-white/10 text-white/60"
+                  )}
+                >
+                  {num}
+                </button>
+              ))}
+            </div>
+          </div>
+
           <Button variant="glossy" size="lg" className="w-full text-xl" onClick={handleCreateRoom} disabled={creating}>
             Create Match
           </Button>
           <div className="relative flex items-center justify-center">
             <hr className="w-full border-white/20" />
-            <span className="absolute bg-candy-purple px-2 text-xs font-bold uppercase tracking-wider rounded">OR</span>
+            <span className="absolute bg-calm-indigo px-2 text-xs font-bold uppercase tracking-wider rounded">OR</span>
           </div>
           <div className="flex flex-col gap-3">
             <input 
@@ -195,7 +220,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
   const isHost = room.hostId === user.uid;
 
   return (
-    <div className="min-h-screen bg-candy-gradient text-white flex flex-col p-4 md:p-8">
+    <div className="min-h-screen bg-calm-gradient text-white flex flex-col p-4 md:p-8">
       <div className="flex justify-between items-center mb-6">
         <Button variant="ghost" onClick={onBack}><ArrowLeft className="w-6 h-6"/></Button>
         <div className="glass-panel px-4 py-2 rounded-full flex items-center gap-2 font-display font-bold">
@@ -211,7 +236,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
           <div className="flex items-center gap-2 mb-4">
             <span className={cn(
               "px-3 py-1 rounded-full text-sm font-black tracking-widest",
-              timeLeft < 20 ? "bg-candy-pink text-white animate-pulse" : "bg-black/20 text-white/50"
+              timeLeft < 20 ? "bg-calm-pink text-white animate-pulse" : "bg-black/20 text-white/50"
             )}>
               {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
             </span>
@@ -226,7 +251,7 @@ export function RoomSetupScreen({ roomId, onBack, onRoomCreated, onGameStarted }
                 onClick={() => handleTileClick(i)}
                 className={cn(
                   "aspect-square border-b-4 rounded-xl flex items-center justify-center font-display font-black text-xl transition-all cursor-pointer",
-                  selectedIdx === i ? "bg-candy-gold border-candy-gold text-white scale-110 z-20 shadow-xl" : "bg-white/10 border-white/10 text-white/90"
+                  selectedIdx === i ? "bg-calm-teal border-calm-teal text-white scale-110 z-20 shadow-xl" : "bg-white/10 border-white/10 text-white/90"
                 )}
               >
                 {num}

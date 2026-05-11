@@ -1,46 +1,23 @@
 export const GDD_MARKDOWN = `
-# 🎮 BANG BANG - GAME DESIGN DOCUMENT
+# 🎮 Bang Bang খেলার নিয়ম
 
-**Tagline:** "Think Fast. Mark Faster. BANG First."
+Bang Bang একটি multiplayer strategy ও reaction-based number game। এই খেলায় খেলোয়াড়দের লক্ষ্য হলো নিজের board-এ সবার আগে ৫টি “Bang” সম্পূর্ণ করা এবং শেষে দ্রুত Bang Button চাপ দিয়ে জয়ী হওয়া।
 
-## 🎯 CORE GAME CONCEPT
-Bang Bang is a fast-paced multiplayer strategy + reaction game. Each player has a 5x5 board containing numbers.
-Numbers are announced/generated one by one. Matching tiles become marked/cut.
-Completed lines generate "Bangs."
+খেলা শুরু হওয়ার আগে প্রত্যেক খেলোয়াড়ের সামনে ৫×৫ আকারের একটি board থাকবে, যেখানে মোট ২৫টি ঘর বা tile থাকবে। খেলোয়াড় চাইলে নিজে সংখ্যা বসাতে পারবে অথবা Shuffle option ব্যবহার করে স্বয়ংক্রিয়ভাবে সংখ্যা সাজাতে পারবে। সব খেলোয়াড় board প্রস্তুত করার পর READY button চাপবে। সবাই READY না হওয়া পর্যন্ত খেলা শুরু হবে না।
 
-The first player to reach 5 Bangs enters the **Final Bang Phase**.
-A huge animated "BANG!" button appears on screen. The fastest player to press it wins the match.
+খেলা শুরু হলে players পালাক্রমে turn পাবে। যার turn আসবে, সে নিজের board থেকে যেকোনো একটি সংখ্যা নির্বাচন করবে। নির্বাচিত সংখ্যাটি তার board-এ কেটে যাবে। একই সংখ্যা অন্য খেলোয়াড়দের board-এ থাকলে, তাদের board-এও সেই সংখ্যাটি স্বয়ংক্রিয়ভাবে কেটে যাবে।
 
-## 🧠 GAME MODES
-### 1. Multiplayer Online (Planned)
-* Real-time multiplayer & Matchmaking
-* Private room system & Voice chat
-* Reaction battle ending
+এভাবে একের পর এক সংখ্যা কাটতে কাটতে যখন কোনো খেলোয়াড়ের board-এ একটি সম্পূর্ণ আড়াআড়ি (horizontal) অথবা লম্বালম্বি (vertical) লাইন পূর্ণভাবে কেটে যাবে, তখন সেটিকে ১টি “Bang” ধরা হবে।
 
-### 2. Single Player vs AI (Playable in this Prototype)
-* AI simulates real player behavior
-* AI board remains hidden except marked tiles, creating suspense.
+প্রতিটি পূর্ণ লাইন = ১ Bang।
 
-## 🎨 VISUAL STYLE & COLOR SYSTEM
-* **Style:** Modern Minimal Casual 3D
-* **Theme:** Dark Neon Casual
-* **Palette:** Deep Navy Background, Neon Blue Glow, Electric Purple Accent, Neon Pink Highlights.
+খেলার মূল লক্ষ্য হলো সবার আগে মোট ৫টি Bang সম্পূর্ণ করা।
 
-## 🧩 BOARD DESIGN
-* **Grid:** 5x5 Grid
-* **Tiles:** Rounded corners, soft 3D depth, responsive touch, smooth animations.
+যখন কোনো খেলোয়াড় ৫টি Bang সম্পূর্ণ করবে, তখন তার screen-এ একটি বিশেষ Bang Button দেখা যাবে। যদি একই সময়ে একাধিক খেলোয়াড় ৫টি Bang সম্পূর্ণ করে, তাহলে তাদের সবার screen-এ Bang Button আসবে। এরপর যে খেলোয়াড় সবার আগে সেই Bang Button চাপতে পারবে, সেই ম্যাচের বিজয়ী হবে।
 
-## 💥 BANG SYSTEM
-When a line completes (Horizontal or Vertical), it generates 1 Bang.
-The UI will showcase glowing impacts and satisfying visual feedback upon completion.
+খেলা চলাকালীন প্রত্যেক খেলোয়াড় শুধুমাত্র নিজের board দেখতে পারবে। অন্য খেলোয়াড়দের board দেখা যাবে না। তবে কে কতগুলো Bang সম্পূর্ণ করেছে, সেটি দেখা যাবে।
 
-## 🏆 FINAL BANG PHASE
-When a player reaches 5 Bangs:
-* Time slows slightly, audio becomes intense.
-* Huge glowing "BANG!" button appears.
-* Players race to tap first. The fastest reaction time wins.
+Single Player Mode-এ খেলোয়াড় AI Robot-এর বিরুদ্ধে খেলতে পারবে। AI-এর board hidden থাকবে এবং একই নিয়মে খেলা চলবে।
 
-## 🛠 TECHNICAL ARCHITECTURE (React Prototype)
-This prototype is built using React, Tailwind CSS, and Framer Motion. 
-It encapsulates the **Single Player vs AI** experience, showcasing the Neon aesthetic, board logic, line detection, and the pivotal Final Bang reaction test.
+এই খেলায় জিততে হলে দ্রুত চিন্তা, সঠিক কৌশল এবং দ্রুত reaction speed খুব গুরুত্বপূর্ণ।
 `;

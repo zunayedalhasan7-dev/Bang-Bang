@@ -8,15 +8,16 @@ interface Props {
   onStartGame: () => void;
   onOpenDocs: () => void;
   onMultiplayer: () => void;
+  onOpenSettings: () => void;
 }
 
-export function HomeScreen({ onStartGame, onOpenDocs, onMultiplayer }: Props) {
+export function HomeScreen({ onStartGame, onOpenDocs, onMultiplayer, onOpenSettings }: Props) {
   const handleSignOut = () => {
     signOut(auth);
   };
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen p-6 relative overflow-hidden bg-candy-gradient text-white">
+    <div className="flex flex-col items-center justify-center min-h-screen p-6 relative overflow-hidden bg-calm-gradient text-white">
       
       {/* HUD - Top Bar */}
       <div className="absolute top-4 left-4 right-4 flex justify-between z-20">
@@ -27,7 +28,7 @@ export function HomeScreen({ onStartGame, onOpenDocs, onMultiplayer }: Props) {
         </div>
         <div className="flex gap-2">
           <div className="glass-panel px-4 py-2 rounded-full flex items-center gap-2 font-display text-xl font-bold">
-            <Coins className="w-6 h-6 text-candy-gold fill-candy-gold drop-shadow-md" />
+            <Coins className="w-6 h-6 text-calm-teal fill-calm-teal drop-shadow-md" />
             <span>1,250</span>
           </div>
           <Button variant="ghost" size="sm" onClick={handleSignOut} className="glass-panel rounded-full px-3" title="Sign Out">
@@ -69,7 +70,7 @@ export function HomeScreen({ onStartGame, onOpenDocs, onMultiplayer }: Props) {
               initial={{ scale: 0.8, rotate: -5 }}
               animate={{ scale: 1, rotate: -2 }}
               whileHover={{ scale: 1.05, rotate: -1 }}
-              className="text-6xl md:text-8xl font-display font-black tracking-tighter text-outline-thick text-candy-gold drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] italic leading-[0.8]"
+              className="text-6xl md:text-8xl font-display font-black tracking-tighter text-outline-thick text-calm-teal drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)] italic leading-[0.8]"
             >
               BANG
             </motion.h1>
@@ -100,7 +101,7 @@ export function HomeScreen({ onStartGame, onOpenDocs, onMultiplayer }: Props) {
              </Button>
           </div>
 
-          <Button variant="ghost" size="md" className="mt-2 gap-2 text-sm font-bold opacity-80 hover:opacity-100 uppercase">
+          <Button variant="ghost" size="md" className="mt-2 gap-2 text-sm font-bold opacity-80 hover:opacity-100 uppercase" onClick={onOpenSettings}>
             <Settings className="w-5 h-5" /> Settings
           </Button>
         </div>

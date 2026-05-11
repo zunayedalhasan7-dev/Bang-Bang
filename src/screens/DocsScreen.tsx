@@ -9,7 +9,7 @@ interface Props {
 
 export function DocsScreen({ onBack }: Props) {
   return (
-    <div className="min-h-screen relative overflow-hidden bg-candy-gradient text-white">
+    <div className="min-h-screen relative overflow-hidden bg-calm-gradient text-white">
       <div className="absolute top-[-60px] left-1/2 -translate-x-1/2 font-display text-[200px] font-black opacity-[0.05] pointer-events-none whitespace-nowrap">BANG BANG DOCS</div>
       
       <div className="min-h-screen p-6 max-w-4xl mx-auto flex flex-col h-screen relative z-10">
@@ -24,12 +24,12 @@ export function DocsScreen({ onBack }: Props) {
             <div className="markdown-body text-white/90 font-sans tracking-wide">
               <Markdown components={{
                 h1: ({node, ...props}) => <h1 className="text-4xl md:text-5xl font-display font-black text-white mb-8 tracking-wide drop-shadow-md" {...props} />,
-                h2: ({node, ...props}) => <h2 className="text-2xl font-display font-black text-candy-gold mt-10 mb-4 border-b-2 border-white/10 pb-2 uppercase tracking-wide drop-shadow-sm" {...props} />,
-                h3: ({node, ...props}) => <h3 className="text-xl font-bold text-candy-pink mt-8 mb-3 uppercase tracking-tight" {...props} />,
+                h2: ({node, ...props}) => <h2 className="text-2xl font-display font-black text-calm-teal mt-10 mb-4 border-b-2 border-white/10 pb-2 uppercase tracking-wide drop-shadow-sm" {...props} />,
+                h3: ({node, ...props}) => <h3 className="text-xl font-bold text-calm-pink mt-8 mb-3 uppercase tracking-tight" {...props} />,
                 p: ({node, ...props}) => <p className="mb-4 leading-relaxed text-sm opacity-90" {...props} />,
                 ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-4 space-y-2 text-sm opacity-90" {...props} />,
                 li: ({node, ...props}) => <li className="text-white/90" {...props} />,
-                strong: ({node, ...props}) => <strong className="text-candy-orange font-bold px-1 py-0.5 rounded bg-white/10" {...props} />,
+                strong: ({node, ...props}) => <strong className="text-calm-blue font-bold px-1 py-0.5 rounded bg-white/10" {...props} />,
               }}>
                 {GDD_MARKDOWN}
               </Markdown>
